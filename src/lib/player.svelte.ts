@@ -9,11 +9,21 @@ export const player = $state({
 	playing: false,
 	shuffle: false,
 	status: 'idle' as PlayerStatus,
-	message: 'Pilih lagu untuk mulai.'
+	message: 'Memuat pemutar YouTube…'
 });
 
 let yt: YTPlayer | null = null;
 let failures = 0;
+// Lagu yang diminta sebelum pemutar siap; diputar otomatis begitu onReady.
+let pending: number | null = null;
+let playGuard: ReturnType<typeof setTimeout> | undefined;
+
+function clearPlayGuard() {
+	if (playGuard) {
+		clearTimeout(playGuard);
+		playGuard = undefined;
+	}
+}
 
 export async function mountPlayer(element: HTMLElement): Promise<() => void> {
 	const YT = await loadYouTubeApi();
@@ -23,16 +33,28 @@ export async function mountPlayer(element: HTMLElement): Promise<() => void> {
 		events: {
 			onReady: () => {
 				player.ready = true;
+				if (pending !== null) {
+					const next = pending;
+					pending = null;
+					play(next);
+				} else if (player.current < 0) {
+					player.message = 'Pilih lagu untuk mulai.';
+				}
 			},
 			onStateChange: (event) => {
 				if (event.data === 1) {
 					failures = 0;
+					clearPlayGuard();
 					player.playing = true;
 					player.status = 'playing';
+					const song = songs[player.current];
+					if (song) player.message = `Memutar ${song.title} oleh ${song.artist}`;
 				} else if (event.data === 2) {
+					clearPlayGuard();
 					player.playing = false;
 					player.status = 'paused';
 				} else if (event.data === 0) {
+					clearPlayGuard();
 					player.playing = false;
 					step(1);
 				}
@@ -52,6 +74,8 @@ export async function mountPlayer(element: HTMLElement): Promise<() => void> {
 
 	return () => {
 		yt = null;
+		pending = null;
+		clearPlayGuard();
 		player.ready = false;
 		player.playing = false;
 		player.current = -1;
@@ -60,17 +84,31 @@ export async function mountPlayer(element: HTMLElement): Promise<() => void> {
 }
 
 export function play(i: number) {
-	if (!player.ready || !yt) {
-		player.message = 'Pemutar belum siap, tunggu sebentar.';
-		return;
-	}
 	if (i < 0 || i >= songs.length) return;
 
+	if (!player.ready || !yt) {
+		pending = i;
+		player.status = 'loading';
+		player.message = `Menyiapkan pemutar… "${songs[i].title}" akan diputar otomatis.`;
+		return;
+	}
+
+	pending = null;
 	const song = songs[i];
 	player.current = i;
 	player.status = 'loading';
 	player.message = `Memutar ${song.title} oleh ${song.artist}`;
 	yt.loadVideoById(song.id);
+
+	// Jika browser memblokir autoplay (mis. lagu dipilih sebelum pemutar siap),
+	// beri tahu pengguna untuk menekan tombol Putar.
+	clearPlayGuard();
+	playGuard = setTimeout(() => {
+		if (player.current === i && !player.playing && player.status === 'loading') {
+			player.status = 'paused';
+			player.message = `Tekan tombol Putar untuk memulai ${song.title}.`;
+		}
+	}, 3000);
 }
 
 export function step(n: number) {
@@ -91,8 +129,16 @@ export function toggle() {
 		return;
 	}
 	if (!yt) return;
-	if (yt.getPlayerState() === 1) yt.pauseVideo();
-	else yt.playVideo();
+	if (yt.getPlayerState() === 1) {
+		yt.pauseVideo();
+	} else {
+		const song = songs[player.current];
+		if (song) {
+			player.status = 'loading';
+			player.message = `Memutar ${song.title} oleh ${song.artist}`;
+		}
+		yt.playVideo();
+	}
 }
 
 export function toggleShuffle() {

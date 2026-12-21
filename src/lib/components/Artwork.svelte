@@ -10,9 +10,12 @@
 	});
 </script>
 
-<span class="art" aria-hidden="true">
+<span
+	class="flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-md border bg-muted text-muted-foreground"
+	aria-hidden="true"
+>
 	{#if failed}
-		<Music size={20} />
+		<Music class="size-5" />
 	{:else}
 		<img
 			src="https://i.ytimg.com/vi/{id}/mqdefault.jpg"
@@ -20,6 +23,7 @@
 			width="48"
 			height="48"
 			loading="lazy"
+			class="size-full object-cover"
 			onerror={() => (failed = true)}
 		/>
 	{/if}

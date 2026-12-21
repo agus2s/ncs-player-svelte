@@ -43,3 +43,6 @@ desktop.ini
 
 # Catatan: cache.json sengaja tidak diabaikan karena dipakai
 # scripts/resolve_songs.py untuk memakai ulang ID video yang sudah terverifikasi.
+
+# Freepi local artifacts
+.freepi/

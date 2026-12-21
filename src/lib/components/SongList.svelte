@@ -2,6 +2,13 @@
 	import { Search } from '@lucide/svelte';
 	import { player, play } from '#lib/player.svelte.ts';
 	import { songs } from '#lib/songs.ts';
+	import Badge from './ui/badge.svelte';
+	import Card from './ui/card.svelte';
+	import CardContent from './ui/card-content.svelte';
+	import CardDescription from './ui/card-description.svelte';
+	import CardHeader from './ui/card-header.svelte';
+	import CardTitle from './ui/card-title.svelte';
+	import Input from './ui/input.svelte';
 	import SongItem from './SongItem.svelte';
 
 	let query = $state('');
@@ -15,28 +22,55 @@
 	});
 </script>
 
-<section>
-	<div class="search">
-		<Search size={18} aria-hidden="true" />
-		<input
-			bind:value={query}
-			type="search"
-			placeholder="Cari judul atau artis"
-			aria-label="Cari lagu"
-		/>
-	</div>
-	{#if filtered.length}
-		<ol id="list">
-			{#each filtered as item (item.index)}
-				<SongItem
-					song={item.song}
-					index={item.index}
-					active={player.current === item.index}
-					onselect={play}
-				/>
-			{/each}
-		</ol>
-	{:else}
-		<p class="empty">Tidak ada lagu yang cocok.</p>
-	{/if}
-</section>
+<Card class="gap-4 py-4">
+	<CardHeader class="px-4">
+		<div class="flex items-center justify-between gap-3">
+			<div class="flex flex-col gap-1.5">
+				<CardTitle class="text-base">Daftar lagu</CardTitle>
+				<CardDescription>
+					{filtered.length} dari {songs.length} lagu
+				</CardDescription>
+			</div>
+			<Badge variant="secondary">YouTube</Badge>
+		</div>
+	</CardHeader>
+
+	<CardContent class="flex flex-col gap-3 px-4">
+		<div class="relative">
+			<Search
+				class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+				aria-hidden="true"
+			/>
+			<Input
+				bind:value={query}
+				type="search"
+				placeholder="Cari judul atau artis"
+				aria-label="Cari lagu"
+				class="pl-9"
+			/>
+		</div>
+
+		{#if filtered.length}
+			<ol
+				id="list"
+				class="thin-scrollbar -mx-1 flex max-h-[55vh] flex-col gap-0.5 overflow-y-auto px-1 lg:max-h-[calc(100dvh-15rem)]"
+			>
+				{#each filtered as item (item.index)}
+					<SongItem
+						song={item.song}
+						index={item.index}
+						active={player.current === item.index}
+						onselect={play}
+					/>
+				{/each}
+			</ol>
+		{:else}
+			<div
+				class="flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed px-4 py-10 text-center"
+			>
+				<Search class="size-6 text-muted-foreground" aria-hidden="true" />
+				<p class="text-sm text-muted-foreground">Tidak ada lagu yang cocok.</p>
+			</div>
+		{/if}
+	</CardContent>
+</Card>

@@ -1,5 +1,4 @@
 <script lang="ts">
-	import '../app.css';
 	import Player from '#lib/components/Player.svelte';
 	import SongList from '#lib/components/SongList.svelte';
 </script>
@@ -9,7 +8,9 @@
 	<meta name="description" content="Pemutar 40 lagu NCS dengan YouTube." />
 </svelte:head>
 
-<main>
-	<Player />
-	<SongList />
+<main class="mx-auto w-full max-w-5xl px-4 py-6 lg:py-10">
+	<div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-2 lg:gap-8">
+		<Player />
+		<SongList />
+	</div>
 </main>
