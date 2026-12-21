@@ -35,6 +35,24 @@ npm run preview   # pratinjau hasil build di folder build/
 Folder `build/` bisa langsung diunggah ke Netlify, Cloudflare Pages, GitHub
 Pages, Vercel, atau server statis lain.
 
+### Deploy ke GitHub Pages
+
+Workflow `.github/workflows/static.yml` menjalankan `npm ci` + `npm run build`
+(Node 22) lalu mengunggah folder `build/` ke GitHub Pages setiap push ke `main`.
+Workflow ini memakai output `base_path` dari `actions/configure-pages`, lalu
+mengirimnya sebagai env `BASE_PATH` saat build:
+
+- Project page (`https://<user>.github.io/ncs-player-svelte/`): `BASE_PATH`
+  otomatis `/ncs-player-svelte`, sehingga `paths.base` SvelteKit, manifest,
+  ikon, dan scope service worker ikut menyesuaikan.
+- Custom domain / user page: `BASE_PATH` kosong dan aplikasi berjalan di root.
+
+Untuk build lokal dengan base path tertentu:
+
+```sh
+BASE_PATH=/ncs-player-svelte npm run build   # Git Bash: tambahkan MSYS_NO_PATHCONV=1
+```
+
 ## PWA
 
 - Build produksi menghasilkan `manifest.webmanifest`, `sw.js`, `workbox-*.js`,
@@ -49,6 +67,9 @@ Pages, Vercel, atau server statis lain.
   lewat `virtual:pwa-info`.
 - Ikon PNG di `static/icons/` dibuat dari desain favicon dengan
   `python scripts/generate_icons.py` (butuh `pip install pillow`).
+- Untuk hosting di subpath (mis. GitHub Pages project page), set env
+  `BASE_PATH=/nama-repo` saat build; `vite.config.ts` meneruskannya ke
+  `paths.base` SvelteKit dan `base`/`scope` PWA.
 
 ## Mengubah daftar lagu
 

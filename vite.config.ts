@@ -3,6 +3,18 @@ import tailwindcss from '@tailwindcss/vite';
 import { withPwa } from '@vite-pwa/sveltekit';
 import { defineConfig } from 'vite';
 
+// Diisi oleh GitHub Actions (configure-pages) untuk project page, mis. '/ncs-player-svelte'.
+// Kosong untuk root domain / custom domain.
+function normalizeBase(raw: string | undefined): '' | `/${string}` {
+	let base = (raw ?? '').trim();
+	if (!base || base === '/') return '';
+	if (!base.startsWith('/')) base = `/${base}`;
+	return base.replace(/\/+$/, '') as `/${string}`;
+}
+
+const base = normalizeBase(process.env.BASE_PATH);
+const pwaBase = `${base}/`;
+
 export default defineConfig({
 	plugins: [
 		tailwindcss(),
@@ -13,41 +25,42 @@ export default defineConfig({
 					runes: ({ filename }) =>
 						filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 				},
-				adapter: adapter()
+				adapter: adapter(),
+				paths: { base }
 			},
 			{
 				strategies: 'generateSW',
 				registerType: 'autoUpdate',
 				injectRegister: false,
-				scope: '/',
-				base: '/',
+				base: pwaBase,
+				scope: pwaBase,
 				manifest: {
-					id: '/',
+					id: pwaBase,
 					name: 'Pemutar 40 Lagu NCS',
 					short_name: 'NCS Player',
 					description: 'Pemutar 40 lagu NCS dengan YouTube.',
 					lang: 'id',
-					start_url: '/',
-					scope: '/',
+					start_url: pwaBase,
+					scope: pwaBase,
 					display: 'standalone',
 					theme_color: '#0a0a0a',
 					background_color: '#0a0a0a',
 					categories: ['music', 'entertainment'],
 					icons: [
 						{
-							src: '/icons/icon-192.png',
+							src: `${pwaBase}icons/icon-192.png`,
 							sizes: '192x192',
 							type: 'image/png',
 							purpose: 'any'
 						},
 						{
-							src: '/icons/icon-512.png',
+							src: `${pwaBase}icons/icon-512.png`,
 							sizes: '512x512',
 							type: 'image/png',
 							purpose: 'any'
 						},
 						{
-							src: '/icons/icon-maskable-512.png',
+							src: `${pwaBase}icons/icon-maskable-512.png`,
 							sizes: '512x512',
 							type: 'image/png',
 							purpose: 'maskable'
