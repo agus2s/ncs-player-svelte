@@ -34,7 +34,7 @@
 		</span>
 		<span
 			class={cn(
-				'w-6 shrink-0 text-right text-xs tabular-nums',
+				'w-6 shrink-0 text-right font-mono text-xs tabular-nums',
 				active ? 'text-foreground' : 'text-muted-foreground'
 			)}
 		>

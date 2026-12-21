@@ -10,7 +10,8 @@ SvelteKit + YouTube IFrame API dan bisa di-host di hosting statis mana pun.
 - Tampilan ala [shadcn/ui](https://ui.shadcn.com) (token `oklch`) dengan **Tailwind CSS v4**
 - Mode terang/gelap dengan tombol toggle di header; tersimpan di `localStorage` dan mengikuti preferensi sistem saat pertama dibuka
 - Komponen UI tiruan shadcn di `src/lib/components/ui/` (Button, Card, Input, Badge) + util `cn()`
-- Ikon [Lucide](https://lucide.dev) lewat `@lucide/svelte`
+- Tipografi **Geist** + **Geist Mono** (self-host subset latin via `@fontsource-variable`, ikut ter-precache PWA)
+- Ikon [Lucide](https://lucide.dev) lewat `@lucide/svelte` (default shadcn/ui)
 - Thumbnail YouTube di daftar lagu dengan fallback ikon
 - Pencarian judul/artis, tombol sebelumnya/putar-jeda/berikutnya/acak
 - State pemutar terpusat di `src/lib/player.svelte.ts` (Svelte runes)

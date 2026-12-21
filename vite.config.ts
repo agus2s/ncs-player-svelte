@@ -68,6 +68,11 @@ export default defineConfig({
 					]
 				},
 				generateSW: {
+					// Sertakan font (woff2) agar ikut ter-precache untuk mode offline.
+					globPatterns: [
+						'client/**/*.{js,css,ico,png,svg,webp,woff,woff2,webmanifest}',
+						'prerendered/**/*.{html,json}'
+					],
 					runtimeCaching: [
 						{
 							// Thumbnail YouTube boleh di-cache; API/iframe/video YouTube tidak.
