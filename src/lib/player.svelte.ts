@@ -9,7 +9,9 @@ export const player = $state({
 	playing: false,
 	shuffle: false,
 	status: 'idle' as PlayerStatus,
-	message: 'Memuat pemutar YouTube…'
+	message: 'Memuat pemutar YouTube…',
+	time: 0,
+	duration: 0
 });
 
 let yt: YTPlayer | null = null;
@@ -60,8 +62,7 @@ export async function mountPlayer(element: HTMLElement): Promise<() => void> {
 					clearPlayGuard();
 					player.playing = true;
 					player.status = 'playing';
-					const song = songs[player.current];
-					if (song) player.message = `Memutar ${song.title} oleh ${song.artist}`;
+					player.message = '';
 				} else if (event.data === 2) {
 					clearPlayGuard();
 					player.playing = false;
@@ -85,13 +86,25 @@ export async function mountPlayer(element: HTMLElement): Promise<() => void> {
 	});
 	yt = instance;
 
+	// Perbarui posisi & durasi untuk progress bar (2x per detik).
+	const ticker = setInterval(() => {
+		if (!yt || player.current < 0) return;
+		const time = yt.getCurrentTime();
+		const duration = yt.getDuration();
+		player.time = Number.isFinite(time) && time > 0 ? time : 0;
+		player.duration = Number.isFinite(duration) && duration > 0 ? duration : 0;
+	}, 500);
+
 	return () => {
+		clearInterval(ticker);
 		yt = null;
 		pending = null;
 		clearPlayGuard();
 		player.ready = false;
 		player.playing = false;
 		player.current = -1;
+		player.time = 0;
+		player.duration = 0;
 		instance.destroy();
 	};
 }
@@ -110,7 +123,9 @@ export function play(i: number) {
 	const song = songs[i];
 	player.current = i;
 	player.status = 'loading';
-	player.message = `Memutar ${song.title} oleh ${song.artist}`;
+	player.message = 'Memuat lagu…';
+	player.time = 0;
+	player.duration = 0;
 	yt.loadVideoById(song.id);
 	capQuality(yt);
 
@@ -123,6 +138,14 @@ export function play(i: number) {
 			player.message = `Tekan tombol Putar untuk memulai ${song.title}.`;
 		}
 	}, 3000);
+}
+
+export function seek(seconds: number) {
+	if (!yt || player.current < 0) return;
+	const max = player.duration || yt.getDuration() || seconds;
+	const target = Math.max(0, Math.min(seconds, max));
+	yt.seekTo(target, true);
+	player.time = target;
 }
 
 export function step(n: number) {
@@ -146,11 +169,8 @@ export function toggle() {
 	if (yt.getPlayerState() === 1) {
 		yt.pauseVideo();
 	} else {
-		const song = songs[player.current];
-		if (song) {
-			player.status = 'loading';
-			player.message = `Memutar ${song.title} oleh ${song.artist}`;
-		}
+		player.status = 'loading';
+		player.message = 'Memuat lagu…';
 		yt.playVideo();
 	}
 }

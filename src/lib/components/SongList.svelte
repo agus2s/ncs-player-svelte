@@ -22,7 +22,7 @@
 	});
 </script>
 
-<Card class="gap-4 py-4">
+<Card class="gap-4 py-4 lg:h-0 lg:min-h-full">
 	<CardHeader class="px-4">
 		<div class="flex items-center justify-between gap-3">
 			<div class="flex flex-col gap-1.5">
@@ -35,7 +35,7 @@
 		</div>
 	</CardHeader>
 
-	<CardContent class="flex flex-col gap-3 px-4">
+	<CardContent class="flex min-h-0 flex-1 flex-col gap-3 px-4">
 		<div class="relative">
 			<Search
 				class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
@@ -53,7 +53,7 @@
 		{#if filtered.length}
 			<ol
 				id="list"
-				class="thin-scrollbar -mx-1 -my-1 flex max-h-[55vh] flex-col gap-0.5 overflow-y-auto px-1 py-1 lg:max-h-[calc(100dvh-15rem)]"
+				class="thin-scrollbar -mx-1 -my-1 flex max-h-[55vh] min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto px-1 py-1 lg:max-h-none"
 			>
 				{#each filtered as item (item.index)}
 					<SongItem

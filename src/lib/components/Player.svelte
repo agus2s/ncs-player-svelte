@@ -1,13 +1,31 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { Music2, Pause, Play, SkipBack, SkipForward, Shuffle } from '@lucide/svelte';
-	import { player, mountPlayer, toggle, toggleShuffle, step } from '#lib/player.svelte.ts';
+	import {
+		ExternalLink,
+		Music2,
+		Pause,
+		Play,
+		SkipBack,
+		SkipForward,
+		Shuffle
+	} from '@lucide/svelte';
+	import { player, mountPlayer, seek, toggle, toggleShuffle, step } from '#lib/player.svelte.ts';
+	import { songs } from '#lib/songs.ts';
 	import { cn } from '#lib/utils.ts';
 	import ModeToggle from './mode-toggle.svelte';
 	import Button from './ui/button.svelte';
 	import Card from './ui/card.svelte';
 
 	let ytEl: HTMLDivElement;
+
+	const current = $derived(player.current >= 0 ? (songs[player.current] ?? null) : null);
+
+	function fmt(seconds: number): string {
+		const total = Math.max(0, Math.floor(seconds));
+		const m = Math.floor(total / 60);
+		const s = total % 60;
+		return `${m}:${s.toString().padStart(2, '0')}`;
+	}
 
 	onMount(() => {
 		let destroyed = false;
@@ -30,7 +48,7 @@
 	});
 </script>
 
-<section class="flex flex-col gap-4 lg:sticky lg:top-8">
+<section class="flex flex-col gap-4">
 	<div class="flex items-center gap-3 rounded-2xl border bg-card p-3 shadow-sm sm:p-4">
 		<div
 			class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary ring-2 ring-ring/70"
@@ -50,28 +68,79 @@
 		</div>
 
 		<div class="flex flex-col gap-4 p-4 sm:p-5">
-			<div class="flex items-center gap-2.5">
-				<span class="relative flex size-2 shrink-0" aria-hidden="true">
-					{#if player.playing}
-						<span class="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-60"></span>
+			<div class="flex items-start justify-between gap-3">
+				<div class="flex min-w-0 flex-1 items-start gap-2.5">
+					<span class="relative mt-1.5 flex size-2 shrink-0" aria-hidden="true">
+						{#if player.playing}
+							<span
+								class="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-60"
+							></span>
+						{/if}
+						<span
+							class={cn(
+								'relative inline-flex size-2 rounded-full',
+								player.status === 'error'
+									? 'bg-destructive'
+									: player.playing
+										? 'bg-emerald-500'
+										: player.status === 'loading'
+											? 'animate-pulse bg-muted-foreground'
+											: 'bg-muted-foreground'
+							)
+						}></span>
+					</span>
+					<div class="min-w-0 flex-1">
+						<h2 class="truncate text-base font-semibold tracking-tight">
+							{current ? current.title : 'Belum ada lagu dipilih'}
+						</h2>
+						<p class="truncate text-sm text-muted-foreground">
+							{current ? current.artist : 'Pilih lagu dari daftar di samping'}
+						</p>
+					</div>
+				</div>
+				<div class="flex shrink-0 items-center gap-2">
+					<span class="font-mono text-xs tabular-nums text-muted-foreground">
+						{current ? player.current + 1 : '–'} / {songs.length}
+					</span>
+					{#if current}
+						<a
+							href="https://youtu.be/{current.id}"
+							target="_blank"
+							rel="noopener noreferrer"
+							aria-label="Buka di YouTube"
+							title="Buka di YouTube"
+							class="inline-flex size-8 items-center justify-center rounded-md border border-input bg-card text-muted-foreground shadow-xs transition-colors outline-none hover:bg-accent hover:text-accent-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
+						>
+							<ExternalLink class="size-4" aria-hidden="true" />
+						</a>
 					{/if}
-					<span
-						class={cn(
-							'relative inline-flex size-2 rounded-full',
-							player.status === 'error'
-								? 'bg-destructive'
-								: player.playing
-									? 'bg-emerald-500'
-									: player.status === 'loading'
-										? 'animate-pulse bg-muted-foreground'
-										: 'bg-muted-foreground'
-						)}
-					></span>
-				</span>
+				</div>
+			</div>
+
+			<div class="flex flex-col gap-1.5">
+				<input
+					type="range"
+					min="0"
+					max={player.duration > 0 ? player.duration : 1}
+					step="0.5"
+					value={player.time}
+					disabled={!current || player.duration <= 0}
+					aria-label="Posisi lagu"
+					aria-valuetext="{fmt(player.time)} dari {fmt(player.duration)}"
+					class="w-full cursor-pointer accent-primary disabled:cursor-default"
+					oninput={(event) => seek(Number(event.currentTarget.value))}
+				/>
+				<div class="flex justify-between font-mono text-[11px] tabular-nums text-muted-foreground">
+					<span>{fmt(player.time)}</span>
+					<span>{fmt(player.duration)}</span>
+				</div>
+			</div>
+
+			{#if player.message}
 				<p id="now" class="min-w-0 truncate text-sm text-muted-foreground" aria-live="polite">
 					{player.message}
 				</p>
-			</div>
+			{/if}
 
 			<div class="flex items-center gap-2">
 				<Button

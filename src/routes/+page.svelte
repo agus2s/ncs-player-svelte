@@ -19,7 +19,7 @@
 </svelte:head>
 
 <main class="mx-auto w-full max-w-5xl px-4 py-6 lg:py-10">
-	<div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-2 lg:gap-8">
+	<div class="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-2 lg:gap-8">
 		<Player />
 		<SongList />
 	</div>
