@@ -14,6 +14,18 @@ export const player = $state({
 
 let yt: YTPlayer | null = null;
 let failures = 0;
+// Pemutar ini fokus audio; batasi kualitas video maksimum 480p (small..large).
+// Catatan: setPlaybackQualityRange tidak dijamin ada di semua peramban/versi;
+// kalau tidak tersedia, YouTube memilih otomatis (biasanya 360p/480p).
+const QUALITY_RANGE: [string, string] = ['small', 'large'];
+
+function capQuality(instance: YTPlayer) {
+	try {
+		instance.setPlaybackQualityRange?.(QUALITY_RANGE[0], QUALITY_RANGE[1]);
+	} catch {
+		// Diabaikan: kualitas tetap mengikuti pilihan otomatis YouTube.
+	}
+}
 // Lagu yang diminta sebelum pemutar siap; diputar otomatis begitu onReady.
 let pending: number | null = null;
 let playGuard: ReturnType<typeof setTimeout> | undefined;
@@ -33,6 +45,7 @@ export async function mountPlayer(element: HTMLElement): Promise<() => void> {
 		events: {
 			onReady: () => {
 				player.ready = true;
+				capQuality(instance);
 				if (pending !== null) {
 					const next = pending;
 					pending = null;
@@ -99,6 +112,7 @@ export function play(i: number) {
 	player.status = 'loading';
 	player.message = `Memutar ${song.title} oleh ${song.artist}`;
 	yt.loadVideoById(song.id);
+	capQuality(yt);
 
 	// Jika browser memblokir autoplay (mis. lagu dipilih sebelum pemutar siap),
 	// beri tahu pengguna untuk menekan tombol Putar.

@@ -3,6 +3,8 @@ export interface YTPlayer {
 	playVideo(): void;
 	pauseVideo(): void;
 	getPlayerState(): number;
+	setPlaybackQualityRange?(min: string, max: string): void;
+	getPlaybackQuality?(): string;
 	destroy(): void;
 }
 

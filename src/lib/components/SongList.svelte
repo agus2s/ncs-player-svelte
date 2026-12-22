@@ -53,7 +53,7 @@
 		{#if filtered.length}
 			<ol
 				id="list"
-				class="thin-scrollbar -mx-1 flex max-h-[55vh] flex-col gap-0.5 overflow-y-auto px-1 lg:max-h-[calc(100dvh-15rem)]"
+				class="thin-scrollbar -mx-1 -my-1 flex max-h-[55vh] flex-col gap-0.5 overflow-y-auto px-1 py-1 lg:max-h-[calc(100dvh-15rem)]"
 			>
 				{#each filtered as item (item.index)}
 					<SongItem
