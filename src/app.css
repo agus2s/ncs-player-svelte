@@ -27,25 +27,33 @@
 
 :root {
 	color-scheme: light;
-	--radius: 0.625rem;
+	--theme-hue: 260;
+	--radius: 0.75rem;
 	--background: oklch(1 0 0);
 	--foreground: oklch(0.145 0 0);
 	--card: oklch(1 0 0);
 	--card-foreground: oklch(0.145 0 0);
 	--popover: oklch(1 0 0);
 	--popover-foreground: oklch(0.145 0 0);
-	--primary: oklch(0.205 0 0);
-	--primary-foreground: oklch(0.985 0 0);
+	--primary: hsl(var(--theme-hue) 76% 43%);
+	--primary-foreground: white;
 	--secondary: oklch(0.97 0 0);
 	--secondary-foreground: oklch(0.205 0 0);
 	--muted: oklch(0.97 0 0);
 	--muted-foreground: oklch(0.556 0 0);
-	--accent: oklch(0.97 0 0);
-	--accent-foreground: oklch(0.205 0 0);
+	--accent: hsl(var(--theme-hue) 76% 94%);
+	--accent-foreground: hsl(var(--theme-hue) 70% 27%);
 	--destructive: oklch(0.577 0.245 27.325);
 	--border: oklch(0.922 0 0);
 	--input: oklch(0.922 0 0);
-	--ring: oklch(0.708 0 0);
+	--ring: hsl(var(--theme-hue) 76% 53%);
+
+	--glass-bg: oklch(1 0 0 / 60%);
+	--glass-bg-strong: oklch(1 0 0 / 72%);
+	--glass-border: oklch(1 0 0 / 70%);
+	--glass-control: oklch(1 0 0 / 50%);
+	--glass-shadow:
+		0 12px 40px oklch(0 0 0 / 18%), inset 0 1px 0 oklch(1 0 0 / 75%);
 }
 
 .dark {
@@ -55,18 +63,47 @@
 	--card-foreground: oklch(0.985 0 0);
 	--popover: oklch(0.205 0 0);
 	--popover-foreground: oklch(0.985 0 0);
-	--primary: oklch(0.922 0 0);
-	--primary-foreground: oklch(0.205 0 0);
+	--primary: hsl(var(--theme-hue) 82% 67%);
+	--primary-foreground: hsl(var(--theme-hue) 35% 12%);
 	--secondary: oklch(0.269 0 0);
 	--secondary-foreground: oklch(0.985 0 0);
 	--muted: oklch(0.269 0 0);
 	--muted-foreground: oklch(0.708 0 0);
-	--accent: oklch(0.269 0 0);
-	--accent-foreground: oklch(0.985 0 0);
+	--accent: hsl(var(--theme-hue) 50% 28% / 55%);
+	--accent-foreground: hsl(var(--theme-hue) 85% 90%);
 	--destructive: oklch(0.704 0.191 22.216);
 	--border: oklch(1 0 0 / 10%);
 	--input: oklch(1 0 0 / 15%);
-	--ring: oklch(0.556 0 0);
+	--ring: hsl(var(--theme-hue) 82% 67%);
+
+	--glass-bg: oklch(0.17 0 0 / 42%);
+	--glass-bg-strong: oklch(0.2 0 0 / 55%);
+	--glass-border: oklch(1 0 0 / 14%);
+	--glass-control: oklch(1 0 0 / 9%);
+	--glass-shadow:
+		0 16px 48px oklch(0 0 0 / 40%), inset 0 1px 0 oklch(1 0 0 / 12%);
+}
+
+@utility glass-card {
+	background-color: var(--glass-bg);
+	border: 1px solid var(--glass-border);
+	box-shadow: var(--glass-shadow);
+	-webkit-backdrop-filter: blur(28px) saturate(160%);
+	backdrop-filter: blur(28px) saturate(160%);
+}
+
+@utility glass-soft {
+	background-color: var(--glass-bg-strong);
+	border: 1px solid var(--glass-border);
+	-webkit-backdrop-filter: blur(20px) saturate(150%);
+	backdrop-filter: blur(20px) saturate(150%);
+}
+
+@utility glass-control {
+	background-color: var(--glass-control);
+	border: 1px solid var(--glass-border);
+	-webkit-backdrop-filter: blur(16px) saturate(150%);
+	backdrop-filter: blur(16px) saturate(150%);
 }
 
 @theme inline {
@@ -114,5 +151,5 @@
 
 @utility thin-scrollbar {
 	scrollbar-width: thin;
-	scrollbar-color: oklch(1 0 0 / 20%) transparent;
+	scrollbar-color: oklch(1 0 0 / 25%) transparent;
 }

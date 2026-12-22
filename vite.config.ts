@@ -86,7 +86,7 @@ export default defineConfig({
 						}
 					]
 				},
-				devOptions: { enabled: false },
+				devOptions: { enabled: true },
 				kit: { includeVersionFile: true }
 			}
 		)

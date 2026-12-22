@@ -57,8 +57,8 @@ BASE_PATH=/ncs-player-svelte npm run build   # Git Bash: tambahkan MSYS_NO_PATHC
 ## PWA
 
 - Build produksi menghasilkan `manifest.webmanifest`, `sw.js`, `workbox-*.js`,
-  dan folder `icons/`. Service worker hanya aktif di build produksi
-  (`npm run preview` atau hosting), bukan saat `npm run dev`.
+  dan folder `icons/`. Service worker juga aktif saat `npm run dev`
+  (`devOptions.enabled: true`), disajikan sebagai `dev-sw.js`.
 - Strategi `generateSW` + `registerType: 'autoUpdate'`: aset app shell
   (`_app/*`, halaman `/`, ikon, manifest) di-precache; thumbnail YouTube
   (`i.ytimg.com`) di-cache terpisah (`yt-thumbnails`, 30 hari, maks 80 entri).
@@ -74,21 +74,41 @@ BASE_PATH=/ncs-player-svelte npm run build   # Git Bash: tambahkan MSYS_NO_PATHC
 
 ## Mengubah daftar lagu
 
-1. Edit daftar `SONGS` di `scripts/resolve_songs.py`.
-2. Jalankan (butuh `pip install yt-dlp`):
+1. Edit `tracks.csv`: isi nama artis, judul, dan URL YouTube (bisa juga ID video 11 karakter).
+2. Jalankan:
 
    ```sh
-   python scripts/resolve_songs.py
+   python scripts/update_tracks.py
    ```
 
-   Skrip mencari video di YouTube, memakai ulang ID dari `cache.json`, lalu
-   menulis ulang `src/lib/songs.json`. Hapus entri terkait di `cache.json`
-   jika ingin mencari ulang ID lagu tersebut.
+   Skrip memvalidasi URL/ID dan menulis ulang `src/lib/songs.json`. Tidak perlu
+   memasang package Python tambahan. CSV alternatif bisa diberikan sebagai argumen:
+
+   ```sh
+   python scripts/update_tracks.py path/to/tracks.csv
+   ```
+
+   Untuk mencari URL berdasarkan artis dan judul secara otomatis, `scripts/resolve_songs.py`
+   masih tersedia dan membutuhkan `pip install yt-dlp`.
+
+Untuk memilih otomatis 40 rilisan NCS resmi dengan views tertinggi dari hasil
+pencarian YouTube terbaru, jalankan (membutuhkan `pip install -U yt-dlp`):
+
+```sh
+python scripts/select_popular_tracks.py
+```
+
+Skrip mengurutkan video yang ditemukan berdasarkan jumlah views publik, lalu
+memperbarui `src/lib/songs.json`. Hasil pencarian YouTube terbatas dan tidak
+mewakili chart resmi; jalankan lagi kapan saja untuk mengambil angka terbaru.
 
 ## Struktur
 
 ```
 scripts/resolve_songs.py        # resolve video ID -> songs.json
+scripts/update_tracks.py        # validasi CSV URL/ID -> songs.json
+scripts/select_popular_tracks.py # pilih 40 rilisan NCS berdasar views
+tracks.csv                      # daftar track yang mudah diedit
 scripts/generate_icons.py       # buat ikon PWA PNG di static/icons/
 src/lib/songs.json              # 40 lagu (artist, title, id)
 src/lib/songs.ts                # tipe + ekspor daftar lagu
