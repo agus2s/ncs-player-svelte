@@ -44,6 +44,17 @@ export async function mountPlayer(element: HTMLElement): Promise<() => void> {
 	const instance = new YT.Player(element, {
 		width: '100%',
 		height: '100%',
+		// Pemutar ini dikendalikan penuh oleh UI aplikasi: sembunyikan kontrol
+		// bawaan YouTube, tombol fullscreen, anotasi, dan tanggapi keyboard.
+		playerVars: {
+			controls: 0,
+			disablekb: 1,
+			fs: 0,
+			modestbranding: 1,
+			iv_load_policy: 3,
+			rel: 0,
+			playsinline: 1
+		},
 		events: {
 			onReady: () => {
 				player.ready = true;
@@ -53,7 +64,7 @@ export async function mountPlayer(element: HTMLElement): Promise<() => void> {
 					pending = null;
 					play(next);
 				} else if (player.current < 0) {
-					player.message = 'Pilih lagu untuk mulai.';
+					player.message = '';
 				}
 			},
 			onStateChange: (event) => {

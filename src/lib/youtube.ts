@@ -19,6 +19,7 @@ export interface YTPlayerEvent {
 interface YTPlayerOptions {
 	width?: string;
 	height?: string;
+	playerVars?: Record<string, string | number>;
 	events?: {
 		onReady?: () => void;
 		onStateChange?: (event: YTPlayerEvent) => void;
