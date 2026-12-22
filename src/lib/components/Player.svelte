@@ -6,7 +6,6 @@
 	import ModeToggle from './mode-toggle.svelte';
 	import Button from './ui/button.svelte';
 	import Card from './ui/card.svelte';
-	import CardContent from './ui/card-content.svelte';
 
 	let ytEl: HTMLDivElement;
 
@@ -32,7 +31,7 @@
 </script>
 
 <section class="flex flex-col gap-4 lg:sticky lg:top-8">
-	<div class="glass-soft flex items-center gap-3 rounded-2xl p-3 sm:p-4">
+	<div class="flex items-center gap-3 rounded-2xl border bg-card p-3 shadow-sm sm:p-4">
 		<div
 			class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary ring-1 ring-primary/25"
 		>

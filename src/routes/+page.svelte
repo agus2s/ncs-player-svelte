@@ -1,7 +1,16 @@
 <script lang="ts">
-	import Backdrop from '#lib/components/Backdrop.svelte';
+	import { applyThumbnailAccent, resetAccent } from '#lib/accent.ts';
 	import Player from '#lib/components/Player.svelte';
 	import SongList from '#lib/components/SongList.svelte';
+	import { player } from '#lib/player.svelte.ts';
+	import { songs } from '#lib/songs.ts';
+
+	$effect(() => {
+		const index = player.current;
+		const song = index >= 0 ? songs[index] : undefined;
+		if (song) applyThumbnailAccent(song.id);
+		else resetAccent();
+	});
 </script>
 
 <svelte:head>
@@ -9,9 +18,7 @@
 	<meta name="description" content="Pemutar 40 lagu NCS dengan YouTube." />
 </svelte:head>
 
-<Backdrop />
-
-<main class="relative mx-auto w-full max-w-5xl px-4 py-6 lg:py-10">
+<main class="mx-auto w-full max-w-5xl px-4 py-6 lg:py-10">
 	<div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-2 lg:gap-8">
 		<Player />
 		<SongList />
