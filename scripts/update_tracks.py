@@ -20,7 +20,17 @@ from urllib.parse import parse_qs, urlparse
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_INPUT = ROOT / "tracks.csv"
 OUTPUT = ROOT / "src" / "lib" / "songs.json"
+M3U_OUTPUT = ROOT / "static" / "playlist.m3u"
 VIDEO_ID = re.compile(r"^[A-Za-z0-9_-]{11}$")
+
+
+def format_m3u(tracks: list[dict[str, str]]) -> str:
+    """Format daftar lagu menjadi playlist Extended M3U dengan tautan YouTube."""
+    lines = ["#EXTM3U", "#PLAYLIST:Pemutar 40 Lagu NCS"]
+    for track in tracks:
+        lines.append(f"#EXTINF:-1,{track['artist']} - {track['title']}")
+        lines.append(f"https://www.youtube.com/watch?v={track['id']}")
+    return "\n".join(lines) + "\n"
 
 
 def get_video_id(value: str) -> str:
@@ -83,7 +93,9 @@ def main() -> int:
             raise ValueError("CSV tidak berisi track")
 
         OUTPUT.write_text(json.dumps(tracks, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        print(f"Berhasil memperbarui {len(tracks)} track di {OUTPUT}")
+        M3U_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+        M3U_OUTPUT.write_text(format_m3u(tracks), encoding="utf-8")
+        print(f"Berhasil memperbarui {len(tracks)} track di {OUTPUT} dan {M3U_OUTPUT}")
         return 0
     except (OSError, ValueError) as exc:
         print(f"Gagal: {exc}", file=sys.stderr)

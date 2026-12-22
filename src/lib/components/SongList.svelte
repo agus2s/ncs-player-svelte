@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { Search } from '@lucide/svelte';
+	import { asset } from '$app/paths';
+	import { Download, Search } from '@lucide/svelte';
 	import { player, play } from '#lib/player.svelte.ts';
 	import { artistUploadCount, songs } from '#lib/songs.ts';
 	import Badge from './ui/badge.svelte';
@@ -33,7 +34,18 @@
 						: ''}
 				</CardDescription>
 			</div>
-			<Badge variant="secondary">YouTube</Badge>
+			<div class="flex items-center gap-2">
+				<a
+					href={asset('playlist.m3u')}
+					download="ncs-playlist.m3u"
+					title="Unduh playlist M3U (tautan YouTube)"
+					class="inline-flex h-7 items-center gap-1.5 rounded-md border border-input bg-card px-2.5 text-xs font-medium text-foreground shadow-xs outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
+				>
+					<Download class="size-3.5" aria-hidden="true" />
+					<span>M3U</span>
+				</a>
+				<Badge variant="secondary">YouTube</Badge>
+			</div>
 		</div>
 	</CardHeader>
 
