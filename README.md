@@ -91,6 +91,21 @@ BASE_PATH=/ncs-player-svelte npm run build   # Git Bash: tambahkan MSYS_NO_PATHC
    Untuk mencari URL berdasarkan artis dan judul secara otomatis, `scripts/resolve_songs.py`
    masih tersedia dan membutuhkan `pip install yt-dlp`.
 
+Untuk mencari URL resmi dari channel NoCopyrightSounds berdasarkan daftar di
+`tracks.csv` (butuh `pip install -U yt-dlp`):
+
+```sh
+python scripts/find_official_urls.py            # perbarui tracks.csv + songs.json
+python scripts/find_official_urls.py --dry-run  # hanya laporkan
+python scripts/find_official_urls.py --only-empty  # isi baris yang URL-nya kosong
+```
+
+Skrip mencari di dalam channel resmi NCS dan menyaring hasil dengan
+`channel_id` resmi (`UC_aEa8K-EOJ3D6gOs7HcyNg`), bukan cocok-cocokan nama channel,
+lalu memilih judul paling mirip. Kalau tidak ada upload resmi, URL lama
+dipertahankan dan dilaporkan (termasuk peringatan bila URL lama bukan dari
+channel resmi).
+
 Untuk memilih otomatis 40 rilisan NCS resmi dengan views tertinggi dari hasil
 pencarian YouTube terbaru, jalankan (membutuhkan `pip install -U yt-dlp`):
 
@@ -107,6 +122,7 @@ mewakili chart resmi; jalankan lagi kapan saja untuk mengambil angka terbaru.
 ```
 scripts/resolve_songs.py        # resolve video ID -> songs.json
 scripts/update_tracks.py        # validasi CSV URL/ID -> songs.json
+scripts/find_official_urls.py   # cari URL dari channel resmi NCS via tracks.csv
 scripts/select_popular_tracks.py # pilih 40 rilisan NCS berdasar views
 tracks.csv                      # daftar track yang mudah diedit
 scripts/generate_icons.py       # buat ikon PWA PNG di static/icons/
