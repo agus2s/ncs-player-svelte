@@ -75,6 +75,8 @@ BASE_PATH=/ncs-player-svelte npm run build   # Git Bash: tambahkan MSYS_NO_PATHC
 ## Mengubah daftar lagu
 
 1. Edit `tracks.csv`: isi nama artis, judul, dan URL YouTube (bisa juga ID video 11 karakter).
+   Kolom opsional `source` (`ncs` atau `artist`) menandai lagu yang bukan unggahan
+   channel resmi NCS; lagu bertanda `artist` diberi badge "Artis" di daftar lagu.
 2. Jalankan:
 
    ```sh

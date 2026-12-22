@@ -57,7 +57,7 @@
 		</div>
 		<div class="min-w-0 flex-1">
 			<h1 class="text-xl font-semibold tracking-tight sm:text-2xl">40 lagu NCS</h1>
-			<p class="text-sm text-muted-foreground">Pemutar lagu bebas royalti lewat YouTube</p>
+			<p class="text-sm text-muted-foreground">Lagu NCS & unggahan artis</p>
 		</div>
 		<ModeToggle />
 	</div>
@@ -94,8 +94,18 @@
 						<h2 class="truncate text-base font-semibold tracking-tight">
 							{current ? current.title : 'Belum ada lagu dipilih'}
 						</h2>
-						<p class="truncate text-sm text-muted-foreground">
-							{current ? current.artist : 'Pilih lagu dari daftar di samping'}
+						<p class="flex min-w-0 items-center gap-1.5 text-sm text-muted-foreground">
+							<span class="truncate">
+								{current ? current.artist : 'Pilih lagu dari daftar di samping'}
+							</span>
+							{#if current?.source === 'artist'}
+								<span
+									class="shrink-0 rounded border px-1 py-px text-[10px] leading-none font-medium"
+									title="Rilis NCS yang diunggah di channel artis (upload resmi NCS sudah tidak tersedia)"
+								>
+									Artis
+								</span>
+							{/if}
 						</p>
 					</div>
 				</div>

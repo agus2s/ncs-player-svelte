@@ -162,10 +162,13 @@ def main() -> int:
                     mark = "+"
                 else:
                     mark = "="
+                row["source"] = "ncs"
                 print(f"{mark} {label} -> {new_url} ({reason}) | {video.get('title')}")
             else:
                 channel = channel_of(old_url) if old_url else "-"
-                warn = "" if channel == "NoCopyrightSounds" else f" [bukan channel resmi: {channel}]"
+                official = channel == "NoCopyrightSounds"
+                row["source"] = "ncs" if official else "artist"
+                warn = "" if official else f" [bukan channel resmi: {channel}]"
                 print(
                     f"! {label}: {reason}; URL lama dipertahankan ({old_url or '-'}){warn}"
                 )
@@ -176,11 +179,12 @@ def main() -> int:
         print(f"\nDry-run: {updated} URL akan diperbarui, {len(missing)} tanpa video resmi.")
         return 0
 
+    fields = ["artist", "title", "url", "source"]
     with input_path.open("w", encoding="utf-8-sig", newline="") as file:
-        writer = csv.DictWriter(file, fieldnames=["artist", "title", "url"])
+        writer = csv.DictWriter(file, fieldnames=fields)
         writer.writeheader()
         for row in rows:
-            writer.writerow({k: (row.get(k) or "").strip() for k in ("artist", "title", "url")})
+            writer.writerow({k: (row.get(k) or "").strip() for k in fields})
 
     tracks = []
     for row in rows:
@@ -189,7 +193,11 @@ def main() -> int:
         url = (row.get("url") or "").strip()
         if not artist or not title or not url:
             continue
-        tracks.append({"artist": artist, "title": title, "id": get_video_id(url)})
+        track = {"artist": artist, "title": title, "id": get_video_id(url)}
+        source = (row.get("source") or "").strip().lower()
+        if source in {"ncs", "artist"}:
+            track["source"] = source
+        tracks.append(track)
     OUTPUT.write_text(json.dumps(tracks, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"\n{updated} URL diperbarui di {input_path}; {len(tracks)} lagu ditulis ke {OUTPUT}")
     if missing:

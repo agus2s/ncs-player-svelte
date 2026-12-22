@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Search } from '@lucide/svelte';
 	import { player, play } from '#lib/player.svelte.ts';
-	import { songs } from '#lib/songs.ts';
+	import { artistUploadCount, songs } from '#lib/songs.ts';
 	import Badge from './ui/badge.svelte';
 	import Card from './ui/card.svelte';
 	import CardContent from './ui/card-content.svelte';
@@ -28,7 +28,9 @@
 			<div class="flex flex-col gap-1.5">
 				<CardTitle class="text-base">Daftar lagu</CardTitle>
 				<CardDescription>
-					{filtered.length} dari {songs.length} lagu
+					{filtered.length} dari {songs.length} lagu{artistUploadCount > 0
+						? ` · ${artistUploadCount} unggahan artis`
+						: ''}
 				</CardDescription>
 			</div>
 			<Badge variant="secondary">YouTube</Badge>

@@ -32,7 +32,17 @@
 		<Artwork id={song.id} />
 		<span class="flex min-w-0 flex-1 flex-col gap-0.5">
 			<span class={cn('truncate text-sm font-medium', active && 'text-primary')}>{song.title}</span>
-			<span class="truncate text-xs text-muted-foreground">{song.artist}</span>
+			<span class="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
+				<span class="truncate">{song.artist}</span>
+				{#if song.source === 'artist'}
+					<span
+						class="shrink-0 rounded border px-1 py-px text-[10px] leading-none font-medium"
+						title="Rilis NCS yang diunggah di channel artis (upload resmi NCS sudah tidak tersedia)"
+					>
+						Artis
+					</span>
+				{/if}
+			</span>
 		</span>
 		<span
 			class={cn(

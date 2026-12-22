@@ -4,8 +4,9 @@ Usage:
     python scripts/update_tracks.py
     python scripts/update_tracks.py path/to/tracks.csv
 
-CSV columns: artist,title,url. The url column may contain a YouTube URL or
-an 11-character YouTube video ID. No third-party packages or network needed.
+CSV columns: artist,title,url (wajib) dan source (opsional: ncs | artist).
+Kolom url boleh berisi URL YouTube atau ID video 11 karakter.
+Tidak butuh package pihak ketiga maupun jaringan.
 """
 
 import argparse
@@ -64,13 +65,19 @@ def main() -> int:
                 artist = (row.get("artist") or "").strip()
                 title = (row.get("title") or "").strip()
                 url = (row.get("url") or "").strip()
+                source = (row.get("source") or "").strip().lower()
                 if not artist or not title or not url:
                     raise ValueError(f"Baris {line}: artist, title, dan url wajib diisi")
+                if source and source not in {"ncs", "artist"}:
+                    raise ValueError(f"Baris {line}: source harus 'ncs' atau 'artist', bukan {source!r}")
                 video_id = get_video_id(url)
                 if video_id in seen:
                     raise ValueError(f"Baris {line}: ID video duplikat {video_id}")
                 seen.add(video_id)
-                tracks.append({"artist": artist, "title": title, "id": video_id})
+                track = {"artist": artist, "title": title, "id": video_id}
+                if source:
+                    track["source"] = source
+                tracks.append(track)
 
         if not tracks:
             raise ValueError("CSV tidak berisi track")

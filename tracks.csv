@@ -1,41 +1,41 @@
-﻿artist,title,url
-Alan Walker,Fade,https://youtu.be/vg95MYlTb3c
-Cartoon,On & On (feat. Daniel Levi),https://youtu.be/K4DyBUG242c
-Elektronomia,Sky High,https://youtu.be/TW9d8vYrVFQ
-DEAF KEV,Invincible,https://youtu.be/J2X5mJ3HDYE
-Different Heaven & EH!DE,My Heart,https://youtu.be/jK2aIUmmdP4
-Tobu,Hope,https://youtu.be/Y1Z3Q3O7IRE
-Disfigure,Blank,https://youtu.be/p7ZsBPK656s
-Janji,Heroes Tonight (feat. Johnning),https://youtu.be/3nQNiWdeH2Q
-Alan Walker,Spectre,https://youtu.be/p7nIEJ1vpFM
-Alan Walker,Force,https://youtu.be/lqYQXIt4SpA
-Jim Yosef,Firefly,https://youtu.be/x_OwcYTNbHs
-Itro & Tobu,Cloud 9,https://youtu.be/1KqQQHpQc8w
-Tobu,Candyland,https://youtu.be/IhchfhxvPKI
-Electro-Light,Symbolism,https://youtu.be/__CRWE-L45k
-Lost Sky,Fearless pt. II (feat. Chris Linton),https://youtu.be/S19UcWdOA-I
-Lost Sky,Dreams pt. II (feat. Sara Skinner),https://youtu.be/L7kF4MXXCoA
-Warriyo,Mortals (feat. Laura Brehm),https://youtu.be/yJg-Y5byMMw
-Cartoon,Why We Lose (feat. Coleman Trapp),https://youtu.be/zyXmsVwZqX4
-Different Heaven,Nekozilla,https://youtu.be/6FNHe3kf8_s
-"Ship Wrek, Zookeepers & Trauzers",Vessel,https://youtu.be/PXf4rkguwDI
-Unknown Brain,Superhero (feat. Chris Linton),https://youtu.be/LHvYrn3FAgI
-Elektronomia,Energy,https://youtu.be/fzNMd3Tu1Zw
-K-391,Earth,https://youtu.be/dOo2jWb73JY
-Syn Cole,Feel Good,https://youtu.be/q1ULJ92aldE
-Jim Yosef,Link,https://youtu.be/9iHM6X6uUH8
-Tobu,Infectious,https://youtu.be/qlinKNqHCyg
-Desmeon,Hellcat,https://youtu.be/JSY6vBPunpY
-Ahrix,Nova,https://youtu.be/X5mcY8ecs8I
-Vanze,Forever (feat. Brenton Mattheus),https://youtu.be/RX7fZ5I709Y
-Distrion & Electro-Light,Rubik,https://youtu.be/A2AydJcUKR8
-Spektrem,Shine,https://youtu.be/n4tK7LYFxI0
-JPB,High,https://youtu.be/Tv6WImqSuxA
-Egzod & Maestro Chives,Royalty (feat. Neoni),https://youtu.be/C5fLxtJH2Qs
-NEFFEX,Fight Back,https://youtu.be/CYDP_8UTAus
-Unknown Brain,Why Do I? (feat. Bri Tolani),https://youtu.be/tcHJodG5hX8
-Culture Code,Make Me Move (feat. Karra),https://youtu.be/vBGiFtb8Rpw
-Lensko,Let's Go!,https://youtu.be/mSLuJYtl89Y
-Elektronomia,Limitless,https://youtu.be/cNcy3J4x62M
-TheFatRat,Xenogenesis,https://youtu.be/2Ax_EIb1zks
-Laszlo,Fall To Light,https://youtu.be/Lq2UrnDsI_s
+﻿artist,title,url,source
+Alan Walker,Fade,https://youtu.be/vg95MYlTb3c,artist
+Cartoon,On & On (feat. Daniel Levi),https://youtu.be/K4DyBUG242c,ncs
+Elektronomia,Sky High,https://youtu.be/TW9d8vYrVFQ,ncs
+DEAF KEV,Invincible,https://youtu.be/J2X5mJ3HDYE,ncs
+Different Heaven & EH!DE,My Heart,https://youtu.be/jK2aIUmmdP4,ncs
+Tobu,Hope,https://youtu.be/Y1Z3Q3O7IRE,artist
+Disfigure,Blank,https://youtu.be/p7ZsBPK656s,ncs
+Janji,Heroes Tonight (feat. Johnning),https://youtu.be/3nQNiWdeH2Q,ncs
+Alan Walker,Spectre,https://youtu.be/p7nIEJ1vpFM,artist
+Alan Walker,Force,https://youtu.be/lqYQXIt4SpA,artist
+Jim Yosef,Firefly,https://youtu.be/x_OwcYTNbHs,ncs
+Itro & Tobu,Cloud 9,https://youtu.be/1KqQQHpQc8w,artist
+Tobu,Candyland,https://youtu.be/IhchfhxvPKI,artist
+Electro-Light,Symbolism,https://youtu.be/__CRWE-L45k,ncs
+Lost Sky,Fearless pt. II (feat. Chris Linton),https://youtu.be/S19UcWdOA-I,ncs
+Lost Sky,Dreams pt. II (feat. Sara Skinner),https://youtu.be/L7kF4MXXCoA,ncs
+Warriyo,Mortals (feat. Laura Brehm),https://youtu.be/yJg-Y5byMMw,ncs
+Cartoon,Why We Lose (feat. Coleman Trapp),https://youtu.be/zyXmsVwZqX4,ncs
+Different Heaven,Nekozilla,https://youtu.be/6FNHe3kf8_s,ncs
+"Ship Wrek, Zookeepers & Trauzers",Vessel,https://youtu.be/PXf4rkguwDI,ncs
+Unknown Brain,Superhero (feat. Chris Linton),https://youtu.be/LHvYrn3FAgI,ncs
+Elektronomia,Energy,https://youtu.be/fzNMd3Tu1Zw,ncs
+K-391,Earth,https://youtu.be/dOo2jWb73JY,ncs
+Syn Cole,Feel Good,https://youtu.be/q1ULJ92aldE,ncs
+Jim Yosef,Link,https://youtu.be/9iHM6X6uUH8,ncs
+Tobu,Infectious,https://youtu.be/qlinKNqHCyg,artist
+Desmeon,Hellcat,https://youtu.be/JSY6vBPunpY,ncs
+Ahrix,Nova,https://youtu.be/X5mcY8ecs8I,artist
+Vanze,Forever (feat. Brenton Mattheus),https://youtu.be/RX7fZ5I709Y,ncs
+Distrion & Electro-Light,Rubik,https://youtu.be/A2AydJcUKR8,ncs
+Spektrem,Shine,https://youtu.be/n4tK7LYFxI0,ncs
+JPB,High,https://youtu.be/Tv6WImqSuxA,ncs
+Egzod & Maestro Chives,Royalty (feat. Neoni),https://youtu.be/C5fLxtJH2Qs,ncs
+NEFFEX,Fight Back,https://youtu.be/CYDP_8UTAus,artist
+Unknown Brain,Why Do I? (feat. Bri Tolani),https://youtu.be/tcHJodG5hX8,ncs
+Culture Code,Make Me Move (feat. Karra),https://youtu.be/vBGiFtb8Rpw,ncs
+Lensko,Let's Go!,https://youtu.be/mSLuJYtl89Y,ncs
+Elektronomia,Limitless,https://youtu.be/cNcy3J4x62M,ncs
+TheFatRat,Xenogenesis,https://youtu.be/2Ax_EIb1zks,artist
+Laszlo,Fall To Light,https://youtu.be/Lq2UrnDsI_s,ncs
