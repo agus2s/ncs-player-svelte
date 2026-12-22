@@ -33,7 +33,7 @@
 <section class="flex flex-col gap-4 lg:sticky lg:top-8">
 	<div class="flex items-center gap-3 rounded-2xl border bg-card p-3 shadow-sm sm:p-4">
 		<div
-			class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary ring-1 ring-primary/25"
+			class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary ring-2 ring-ring/70"
 		>
 			<Music2 class="size-5" aria-hidden="true" />
 		</div>

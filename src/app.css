@@ -54,7 +54,8 @@
 	--destructive: oklch(0.577 0.245 27.325);
 	--border: oklch(0.922 0 0);
 	--input: oklch(0.922 0 0);
-	--ring: oklch(0.6 0.17 var(--theme-hue));
+	/* Ring = aksen tegas dari hue thumbnail, dipakai untuk fokus & item aktif. */
+	--ring: oklch(0.56 0.23 var(--theme-hue));
 }
 
 .dark {
@@ -75,7 +76,7 @@
 	--destructive: oklch(0.704 0.191 22.216);
 	--border: oklch(1 0 0 / 10%);
 	--input: oklch(1 0 0 / 15%);
-	--ring: oklch(0.76 0.14 var(--theme-hue));
+	--ring: oklch(0.8 0.17 var(--theme-hue));
 }
 
 @theme inline {

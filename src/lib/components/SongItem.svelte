@@ -24,7 +24,7 @@
 			'group flex w-full items-center gap-3 rounded-lg px-2 py-2 text-left outline-none transition-colors',
 			'focus-visible:ring-[3px] focus-visible:ring-ring/50',
 			active
-				? 'bg-accent text-accent-foreground ring-1 ring-primary/25'
+				? 'bg-accent text-accent-foreground ring-1 ring-ring'
 				: 'hover:bg-accent/60'
 		)}
 		onclick={() => onselect(index)}
