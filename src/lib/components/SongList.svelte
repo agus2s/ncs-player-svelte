@@ -13,6 +13,25 @@
 	import SongItem from './SongItem.svelte';
 
 	let query = $state('');
+	let searchInput = $state<HTMLInputElement | null>(null);
+
+	function isTyping(target: EventTarget | null): boolean {
+		if (!(target instanceof HTMLElement)) return false;
+		return (
+			target.tagName === 'INPUT' ||
+			target.tagName === 'TEXTAREA' ||
+			target.tagName === 'SELECT' ||
+			target.isContentEditable
+		);
+	}
+
+	function onKeydown(event: KeyboardEvent) {
+		if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) return;
+		if (isTyping(event.target)) return;
+		event.preventDefault();
+		searchInput?.focus();
+		searchInput?.select();
+	}
 	const indexed = songs.map((song, index) => ({ song, index }));
 	const filtered = $derived.by(() => {
 		const q = query.trim().toLowerCase();
@@ -22,6 +41,8 @@
 		);
 	});
 </script>
+
+<svelte:window onkeydown={onKeydown} />
 
 <Card class="gap-4 py-4 lg:h-0 lg:min-h-full">
 	<CardHeader class="px-4">
@@ -60,8 +81,17 @@
 				type="search"
 				placeholder="Cari judul atau artis"
 				aria-label="Cari lagu"
-				class="pl-9"
+				bind:ref={searchInput}
+				class="pr-9 pl-9"
 			/>
+			{#if !query}
+				<kbd
+					class="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 rounded border bg-muted px-1.5 py-0.5 font-mono text-[10px] leading-none text-muted-foreground"
+					aria-hidden="true"
+				>
+					/
+				</kbd>
+			{/if}
 		</div>
 
 		{#if filtered.length}

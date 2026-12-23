@@ -69,7 +69,7 @@
 
 			{#if current}
 				<span
-					class="pointer-events-none absolute top-1/2 left-[70%] z-20 -translate-x-1/2 -translate-y-1/2 text-5xl leading-none font-semibold tracking-tight text-white tabular-nums sm:text-6xl"
+					class="pointer-events-none absolute top-1/2 left-[70%] z-20 -translate-x-1/2 -translate-y-1/2 text-5xl leading-none font-semibold tracking-tight text-white tabular-nums [text-shadow:0_2px_10px_rgb(0_0_0/0.55),0_0_28px_rgb(0_0_0/0.35)] sm:text-6xl"
 					aria-hidden="true"
 				>
 					{fmt(player.time)}
