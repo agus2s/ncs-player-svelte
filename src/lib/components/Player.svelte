@@ -63,9 +63,8 @@
 	</div>
 
 	<Card class="gap-0 overflow-hidden py-0">
-		<div class="relative aspect-video w-full cursor-default bg-black">
-			<!-- pointer-events-none: hover/klik tidak menyentuh iframe YouTube sehingga kontrol bawaannya tak pernah muncul. -->
-			<div id="yt" bind:this={ytEl} class="pointer-events-none absolute inset-0 size-full select-none"></div>
+		<div class="relative aspect-video w-full bg-black">
+			<div id="yt" bind:this={ytEl} class="absolute inset-0 size-full"></div>
 
 			{#if current}
 				<span
