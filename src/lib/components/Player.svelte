@@ -63,12 +63,12 @@
 	</div>
 
 	<Card class="gap-0 overflow-hidden py-0">
-		<div class="relative aspect-video w-full bg-black">
+		<div class="group relative aspect-video w-full bg-black">
 			<div id="yt" bind:this={ytEl} class="absolute inset-0 size-full"></div>
 
 			{#if current}
 				<span
-					class="pointer-events-none absolute top-1/2 left-[70%] z-20 -translate-x-1/2 -translate-y-1/2 text-5xl leading-none font-semibold tracking-tight text-white tabular-nums [text-shadow:0_2px_10px_rgb(0_0_0/0.55),0_0_28px_rgb(0_0_0/0.35)] sm:text-6xl"
+					class="pointer-events-none absolute top-1/2 left-[70%] z-20 -translate-x-1/2 -translate-y-1/2 text-5xl leading-none font-semibold tracking-tight text-white tabular-nums transition-opacity duration-200 [text-shadow:0_2px_10px_rgb(0_0_0/0.55),0_0_28px_rgb(0_0_0/0.35)] group-hover:opacity-0 sm:text-6xl"
 					aria-hidden="true"
 				>
 					{fmt(player.time)}
